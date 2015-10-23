@@ -289,7 +289,7 @@ chmod -R 755 updates/ packages/ application/files/ application/config/
 
 = Accesos al Sito=
 
-Usuario admin: senatics
-Contraseña: admin2015*
+'''Usuario admin:''' senatics <br>
+'''Contraseña:''' admin2015*
 
 Guia de uso basico: http://www.concrete5.org/documentation/general-topics/
