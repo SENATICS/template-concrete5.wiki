@@ -1,3 +1,4 @@
+=Que es Concrete5?=
 Sistema de gestión de contenidos escrito en PHP que se destaca por ser ligero, fácil de usar y amigable con el usuario. Fue diseñado para que lo puedan usar usuarios con poca experiencia técnica y cuenta con funcionalidades como la de un editor ''in-context'' de contenido, control de versiones y hasta un editor de imágenes incorporado.
 
 <br>
