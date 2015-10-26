@@ -1,4 +1,4 @@
-= Instalación =
+''' Instalación '''
 
 Para poder instalar '''Concrete5''' es necesario contar con un servidor web instalado en este caso expondremos la instalación para '''Centos 6.5'''  o '''Centos 7'''.
 
