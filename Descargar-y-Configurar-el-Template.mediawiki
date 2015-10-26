@@ -19,7 +19,7 @@ mv -R [ubicación de descarga]/template-concrete5/ /var/www/html/
 
 En la carpeta DB/ se encuentra el backup de la base de datos, para restaurar el backup hay que ejecutar la siguiente linea en la terminal:
 
-<source lang="bash">mysql --user=NOMBRE_DE_USUARIO --password=CONTRASEÑA NOMBRE_BASE_DE_DATOS < copia_seguridad.sql</source>
+<source lang="mysql">mysql --user=NOMBRE_DE_USUARIO --password=CONTRASEÑA NOMBRE_BASE_DE_DATOS < copia_seguridad.sql</source>
 
 4- '''Editar el archivo /template-concrete5/application/config/database.php'''
 
