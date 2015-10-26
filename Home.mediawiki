@@ -6,10 +6,10 @@ Esta proyecto corresponde al Tema desarrolladas para el Portal Web Nacional con 
 Sistema de gestión de contenidos escrito en PHP que se destaca por ser ligero, fácil de usar y amigable con el usuario. Fue diseñado para que lo puedan usar usuarios con poca experiencia técnica y cuenta con funcionalidades como la de un editor ''in-context'' de contenido, control de versiones y hasta un editor de imágenes incorporado.
 
 = Credenciales de acceso al Sito=
-Una vez instalado y culminado la configuración del Template con el Concrete5, acedemos a nuestro sitio y mediante la siguiente URL accedemos a la pag de LOGIN para acceder al sistema:
+Una vez instalado y culminado la configuración del Template con el Concrete5, acedemos a nuestro sitio y mediante la siguiente URL accedemos a la pag de LOGIN para acceder al sistema:<br>
 
-'''URL:''' http://TU_DOMINIO/CARPETA_QUE_ALOJA_EL_SITIO/index.php/login;</br>
-'''Usuario Administrador:''' senatics </br>
-'''Contraseña:''' admin2015*
+'''URL:''' http://TU_DOMINIO/CARPETA_QUE_ALOJA_EL_SITIO/index.php/login<br>
+'''Usuario Administrador:''' senatics <br>
+'''Contraseña:''' admin2015* <br>
 
 Guia de uso basico: http://www.concrete5.org/documentation/general-topics/
