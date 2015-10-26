@@ -1,0 +1,75 @@
+== Instalar Concrete5 ==
+
+Una vez que ya se cuenten con los requisitos previos se puede proceder a la instalación de '''Concrete5''':
+
+Seguir los siguiente pasos:
+   
+1- '''Descargar el Template del siguiente repositorio (link).''' 
+
+Para ello debe tener instalado git y luego ejecutar el siguiente comando:
+
+ git clone https://github.com/SENATICS/template-concrete5
+
+2- '''Movemos el contenido descargado a la carpeta publica del motor de php:'''
+
+<source lang="bash">
+mv -R [ubicación de descarga]/template-concrete5/ /var/www/html/
+</source>
+
+3- '''Restauramos el backup de la Base de Datos'''
+
+En la carpeta DB/ se encuentra el backup de la base de datos, para restaurar el backup hay que ejecutar la siguiente linea en la terminal:
+
+<source lang="bash">mysql --user=NOMBRE_DE_USUARIO --password=CONTRASEÑA NOMBRE_BASE_DE_DATOS < copia_seguridad.sql</source>
+
+4- '''Editar el archivo /template-concrete5/application/config/database.php'''
+
+<source lang="bash">cd /var/www/html/template-concrete5
+nano application/config/database.php</source>
+
+Desplegara el siguiente contenido y reemplazamos los valores de server, database, username y password, por sus valores correctos:
+<source lang="php">   
+ <?php                                                    
+ 
+   return array(
+      'default-connection' => 'concrete',
+      'connections' => array(
+      'concrete' => array(
+      'driver' => 'c5_pdo_mysql',
+             'server' => 'host_server', 
+             'database' => 'nombre_de_la_base_de_datos',
+             'username' => 'usuario_db',
+             'password' => 'contraseña_db' ,
+             'charset' => 'utf8',
+             'driverOptions' => array(1002=>'SET NAMES utf8')
+          )
+       )
+    );
+ ?>
+</source>
+   
+
+5- '''Configuración de Accesos'''
+
+Se debe asegurarse que los directorios '''application/files/''', '''application/config/''', '''packages/''' y '''updates/''' tengan permisos de escritura por parte del proceso del servidor web.
+<source lang="bash">cd /var/www/html
+
+chown -R apache:apache template-concrete5
+
+cd template-concrete5
+
+chmod -R 755 updates/ packages/ application/files/ application/config/
+</source>
+
+
+6- '''Reiniciar el motor de php'''
+
+
+'''Para Centos 6.5'''
+<source lang="bash">service httpd restart
+</source>
+
+
+'''Para Centos 7'''
+<source lang="bash">systemctl restart httpd.service
+</source>
