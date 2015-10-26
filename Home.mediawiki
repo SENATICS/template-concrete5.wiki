@@ -1,4 +1,4 @@
-## Bienvenidos a la Wiki del proyecto Template 2.0 para el Concrete5.
+'''Bienvenidos a la Wiki del proyecto Template 2.0 para el Concrete5'''
 
 Esta proyecto corresponde al Tema desarrolladas para el Portal Web Nacional con base en Concrete5 disponible en la URL http://template.senatics.gov.py.
 
