@@ -1,0 +1,208 @@
+= Instalación =
+
+Para poder instalar '''Concrete5''' es necesario contar con un servidor web instalado en este caso expondremos la instalación para '''Centos 6.5'''  o '''Centos 7'''.
+
+= Requerimientos del Hardware =
+
+Espacio en Disco Duro: 20 GB o superior
+
+Memoria RAM: 1 GB o superior
+
+= Requerimientos del Software=
+
+'''PHP 5.3.3. o mayór'''
+
+Los siguientes módulos de PHP:
+
+ MySQL (con extensiones PDO)
+ 
+ DOM
+ 
+ SimpleXML
+ 
+ Libreria GD con Freetype
+ 
+ CURL
+ 
+ mcrypt
+ 
+ PHP Safe Mode Off
+
+Límite de memoria de PHP al menos 64 MB (más podrían ser necesarias para la elaboración y manipulación de grandes archivos de imágenes.)
+'''
+MySQL 5.1.5 o superior'''
+
+ Soporte MySQL InnoDB table
+
+Concrete5 se ejecuta principalmente en Apache2, pero también puede trabajar en IIS y Nginx.
+
+== Instalación de Apache2 ==
+
+Para instalar Apache, hay que abrir la terminal e ingresar:
+
+<source lang="bash">sudo yum install httpd mod_ssl</source>
+
+Una vez instalado, se puede iniciar el mismo haciendo:
+
+'''Para centos 6.5:'''
+<source lang="bash">sudo service httpd start</source>
+'''Para centos 7:'''
+<source lang="bash">sudo systemctl start httpd.service</source>
+
+Para comprobar que la instalación fue exitosa basta con ingresar desde un navegador web a la dirección IP del servidor (ej.: http://192.168.2.14) &nbsp;Se debería devolver una página [https://i.imgur.com/NLSJR.png como ésta].
+
+Es recomendable agregar al httpd entre los servicios de inicio automático del servidor, para ello ejecutamos:
+
+'''Para centos 6.5:'''
+<source lang="bash">chkconfig httpd on</source>
+'''Para centos 7:'''
+<source lang="bash">systemctl enable httpd.service</source>
+
+== Instalación de MySQL ==
+
+'''Para Centos 6.5''' 
+
+Para instalar la base de datos MySQL, hay que abrir la terminal e ingresar:
+
+<source lang="bash">sudo yum install mysql-server
+
+sudo service mysqld start</source>
+
+Durante la instalación, MySQL va a pedir dos veces por autorización. Después de confirmar ambas veces, MySQL se instalará.
+
+Una vez instalado, se puede establecer una contraseña para el usuario root del MySQL:
+
+<source lang="bash">sudo /usr/bin/mysql_secure_installation</source>
+
+Se va a pedir la contraseña root actual, como se acaba de instalar MySQL, no habrá ni una contraseña establecida actualmente. Se deja en blanco y se presiona Enter:<br>
+<pre>Enter current password for root (enter for none): 
+OK, successfully used password, moving on...
+</pre> 
+Luego, se va a preguntar si se desea añadir una nueva contraseña, se presiona Y y se siguen las instrucciones
+
+CentOS automatiza el proceso de instalar MySQL, haciendo una serie de preguntas de sí o no.
+
+Al final MySQL se va a recargar e implementar los nuevos cambios.
+<pre>By default, a MySQL installation has an anonymous user, allowing anyone
+to log into MySQL without having to have a user account created for
+them.  This is intended only for testing, and to make the installation
+go a bit smoother.  You should remove them before moving into a
+production environment.
+Remove anonymous users? [Y/n] y                                           
+... Success!
+
+Normally, root should only be allowed to connect from 'localhost'.  This
+ensures that someone cannot guess at the root password from the network.
+
+Disallow root login remotely? [Y/n] y
+... Success!
+
+By default, MySQL comes with a database named 'test' that anyone can
+access.  This is also intended only for testing, and should be removed
+before moving into a production environment.
+
+Remove test database and access to it? [Y/n] y
+- Dropping test database...
+... Success!
+- Removing privileges on test database...
+... Success!
+
+Reloading the privilege tables will ensure that all changes made so far
+will take effect immediately.
+
+Reload privilege tables now? [Y/n] y
+... Success!
+
+Cleaning up...
+
+All done!  If you've completed all of the above steps, your MySQL
+installation should now be secure.
+
+Thanks for using MySQL!
+</pre>
+
+Es recomendable agregar al mysql entre los servicios de inicio automático del servidor, para ello ejecutamos:
+
+<source lang="bash">chkconfig mysql on</source>
+
+'''Para Centos 7''' 
+
+MariaDB es un sistema de gestión de bases de datos derivado de MySQL con licencia GPL, para el centos 7 usaremos MariaDB.
+
+Para instalar la base de datos MariaDB 5.5, hay que abrir la terminal e ingresar:
+
+<source lang="bash">yum install mariadb-server mariadb
+
+systemctl start mariadb.service #<-- Start mariadb server
+systemctl enable mariadb.service
+systemctl stop mariadb.service #<-- Stop mariadb server
+systemctl restart mariadb.service #<-- Restart mariadb server
+systemctl disable mariadb.service #<-- Disable mariadb server
+systemctl is-active mariadb.service   #<-- Is mariadb server running?
+</source>
+
+'''Resetear la Contraseña del usuario ROOT del MariaDB'''
+ Seguir los siguientes pasos [http://wiki.senatics.gov.py/index.php/Resetear_contrase%C3%B1a_de_usuario_root_en_MySQL]
+
+Es recomendable agregar al mysql entre los servicios de inicio automático del servidor, para ello ejecutamos:
+
+<source lang="bash">systemctl enable mysql.service</source>
+
+===Crear Usuarios y Base de Datos===
+
+'''Ejemplo de cómo asignar los permisos:'''
+<source lang="mysql">
+CREATE DATABASE nombre_base_de_datos;
+
+CREATE USER 'nombre_usuario'@'localhost' IDENTIFIED BY 'demopassword';
+
+SELECT User, Host, Password FROM mysql.user;
+
+GRANT ALL PRIVILEGES ON nombre_base_de_datos.* to nombre_usuario@localhost;
+
+FLUSH PRIVILEGES;
+
+SHOW GRANTS FOR 'nombre_usuario'@'localhost';
+</source>
+
+== Desactivar SELinux ==
+Muy importante es verificar el estado del SELinux, en vista que por defecto viene activo, y no dejará cargar correctamente el sitio. Para verificar el estado utilizar el siguiente comando:
+<source lang="bash">
+/usr/sbin/getenforce
+Enforcing
+</source>
+Para deshabilitar el SELinux, se debe acceder al '''/etc/selinux/config''' y cambiar la variable '''SELINUX''' a '''disabled'''
+
+<source lang="bash">
+nano /etc/selinux/config
+</source>
+<pre>
+# This file controls the state of SELinux on the system.
+# SELINUX= can take one of these three values:
+#       enforcing - SELinux security policy is enforced.
+#       permissive - SELinux prints warnings instead of enforcing.
+#       disabled - No SELinux policy is loaded.
+SELINUX=disabled
+# SELINUXTYPE= can take one of these two values:
+#       targeted - Targeted processes are protected,
+#       mls - Multi Level Security protection.
+SELINUXTYPE=targeted
+</pre>
+
+== Instalación de PHP ==
+
+Para instalar las librerias del PHP hay que abrir la terminal e ingresar:
+
+<source lang="bash">sudo yum install php-mysql php-devel php-gd php-pecl-memcache php-pspell php-snmp php-xmlrpc php-xml</source>
+
+Una vez hecho esto, reiniciar Apache:
+
+'''Para Centos 6.5'''
+
+<source lang="bash">sudo /usr/sbin/apachectl restart</source>
+
+'''Para Centos 7'''
+
+<source lang="bash">sudo systemctl restart httpd.service</source>
+
+Apache debería reconocer la nueva instalación de PHP de forma automática.
