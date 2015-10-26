@@ -142,7 +142,9 @@ systemctl is-active mariadb.service   #<-- Is mariadb server running?
 </source>
 
 '''Resetear la Contraseña del usuario ROOT del MariaDB o Mysql'''
+
 Seguir los siguientes pasos: 
+
 <pre>
 Parar el motor MySQL
    sudo /etc/init.d/mysqld stop
