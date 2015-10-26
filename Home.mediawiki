@@ -1,6 +1,6 @@
 '''Bienvenidos a la Wiki del proyecto Template 2.0 para el Concrete5'''
 
-Esta proyecto corresponde al Tema desarrolladas para el Portal Web Nacional con base en Concrete5 disponible en la URL http://template.senatics.gov.py.
+Este proyecto corresponde al Tema desarrolladas para el Portal Web Nacional con base en Concrete5 disponible en la URL http://template.senatics.gov.py.
 
 =Que es Concrete5?=
 Sistema de gestión de contenidos escrito en PHP que se destaca por ser ligero, fácil de usar y amigable con el usuario. Fue diseñado para que lo puedan usar usuarios con poca experiencia técnica y cuenta con funcionalidades como la de un editor ''in-context'' de contenido, control de versiones y hasta un editor de imágenes incorporado.
