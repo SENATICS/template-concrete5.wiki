@@ -141,8 +141,30 @@ systemctl disable mariadb.service #<-- Disable mariadb server
 systemctl is-active mariadb.service   #<-- Is mariadb server running?
 </source>
 
-'''Resetear la Contraseña del usuario ROOT del MariaDB'''
- Seguir los siguientes pasos [http://wiki.senatics.gov.py/index.php/Resetear_contrase%C3%B1a_de_usuario_root_en_MySQL]
+'''Resetear la Contraseña del usuario ROOT del MariaDB o Mysql'''
+Seguir los siguientes pasos: 
+<pre>
+Parar el motor MySQL
+   sudo /etc/init.d/mysqld stop
+
+Ingresar en modo seguro
+   sudo mysqld_safe --skip-grant-tables &
+
+Hacer login como root
+   mysql -u root
+
+Resetear contraseña
+   use mysql;
+   update user set password=PASSWORD("mynewpassword") where User='root';
+   flush privileges;
+
+Reiniciar servicio MySQL
+   sudo /etc/init.d/mysqld stop
+   sudo /etc/init.d/mysqld start
+
+Realizar login con la contraseña reseteada
+   mysql -u root -p
+</pre>
 
 Es recomendable agregar al mysql entre los servicios de inicio automático del servidor, para ello ejecutamos:
 
