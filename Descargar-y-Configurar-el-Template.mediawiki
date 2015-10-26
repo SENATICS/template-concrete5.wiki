@@ -1,9 +1,8 @@
-== Instalar Concrete5 ==
 
 Una vez que ya se cuenten con los requisitos previos se puede proceder a la instalación de '''Concrete5''':
 
 Seguir los siguiente pasos:
-   
+
 1- '''Descargar el Template del siguiente repositorio (link).''' 
 
 Para ello debe tener instalado git y luego ejecutar el siguiente comando:
