@@ -36,7 +36,7 @@ Desplegara el siguiente contenido y reemplazamos los valores de server, database
       'concrete' => array(
       'driver' => 'c5_pdo_mysql',
              'server' => 'host_server', 
-             'database' => ' '''NOMBRE_DE_LA_BASE_DE_DATOS''' ',
+             'database' => 'NOMBRE_DE_LA_BASE_DE_DATOS',
              'username' => 'USUARIO_DB',
              'password' => 'CONTRASEÑA_DB' ,
              'charset' => 'utf8',
