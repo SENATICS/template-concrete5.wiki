@@ -8,7 +8,7 @@ Sistema de gestión de contenidos escrito en PHP que se destaca por ser ligero, 
 = Credenciales de acceso al Sito=
 Una vez instalado y culminado la configuración del Template con el Concrete5, acedemos a nuestro sitio y mediante la siguiente URL accedemos a la pag de LOGIN para acceder al sistema:<br>
 
-'''URL:''' http://TU_DOMINIO/CARPETA_QUE_ALOJA_EL_SITIO/index.php/login<br>
+'''URL:''' http://TU_DOMINIO/index.php/login<br>
 '''Usuario Administrador:''' senatics <br>
 '''Contraseña:''' admin2015* <br>
 
