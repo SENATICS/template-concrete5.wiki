@@ -18,4 +18,9 @@ Una vez instalado y culminado la configuración del Template con el Concrete5, a
 '''Usuario Transparencia:''' transparencia <br>
 '''Contraseña:''' transparencia2015* <br>
 
-Guia de uso basico: http://www.concrete5.org/documentation/general-topics/
+
+=Más información=
+
+Acceder al Portal de software Público: http://softwarepublico.gov.py/index.php/catalogo-de-software/gestor-de-contenidos-cms-concrete-5
+
+'''Guía de uso básico:''' http://www.concrete5.org/documentation/general-topics/
