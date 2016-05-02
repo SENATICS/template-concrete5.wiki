@@ -3,7 +3,7 @@ Una vez que ya se cuenten con los requisitos previos se puede proceder a la inst
 
 Seguir los siguiente pasos:
 
-1- '''Descargar el Template del siguiente repositorio (link).''' 
+1- '''Descargar el Template del siguiente repositorio.''' 
 
 Para ello debe tener instalado git y luego ejecutar el siguiente comando:
 
