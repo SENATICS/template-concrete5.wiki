@@ -7,7 +7,7 @@ Seguir los siguiente pasos:
 
 Para ello debe tener instalado git y luego ejecutar el siguiente comando:
 
- git clone https://github.com/SENATICS/template-concrete5
+ git clone https://github.com/SENATICS/template-concrete5.git
 
 2- '''Movemos el contenido descargado a la carpeta publica del motor de php:'''
 
