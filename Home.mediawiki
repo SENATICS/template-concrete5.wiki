@@ -21,3 +21,9 @@ Una vez instalado y culminado la configuración del Template con el Concrete5, a
 Acceder al Portal de software Público: http://softwarepublico.gov.py/index.php/catalogo-de-software/gestor-de-contenidos-cms-concrete-5
 
 '''Guía de uso básico:''' http://www.concrete5.org/documentation/general-topics/
+
+
+=Léeme=
+
+Una vez culminada la descarga, realizar los siguientes pasos detallados en esta página: 
+'''Configuraciones Básicas: ''' https://github.com/SENATICS/template-concrete5/wiki/2)-Descargar-y-Configurar-el-Template
