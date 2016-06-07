@@ -17,6 +17,8 @@ mv -R [ubicación de descarga]/template-concrete5/ /var/www/html/template-concre
 
 3- '''Restauramos el backup de la Base de Datos'''
 
+Este paso es '''muy importante''' ya que en la Base de Datos se encuentra instanciada la plantilla desrrollada por la SENATICs.
+
 En la carpeta DB/ se encuentra el backup de la base de datos, para restaurar el backup hay que ejecutar la siguiente linea en la terminal:
 
 <source lang="mysql">mysql --user=NOMBRE_DE_USUARIO --password=CONTRASEÑA NOMBRE_BASE_DE_DATOS < copia_seguridad.sql</source>
