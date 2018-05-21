@@ -12,10 +12,6 @@ Una vez instalado y culminado la configuración del Template con el Concrete5, a
 '''Usuario Administrador:''' admin <br>
 '''Contraseña:''' adminP0rtal* <br>
 
-'''Usuario Prensa:''' prensa <br>
-'''Contraseña:''' prensaP0rtal* <br>
-
-
 =Más información=
 
 Acceder al Portal de software Público: http://softwarepublico.gov.py/index.php/catalogo-de-software/gestor-de-contenidos-cms-concrete-5
